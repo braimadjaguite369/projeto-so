@@ -28,5 +28,5 @@ O número de produtores, consumidores, tarefas a produzir e capacidade da fila d
 
 ## Autores
 * [JPCunha](https://https://github.com/JPCunha54)
-* [Dinis Ribeiro](https://github.com/dinisribeirovsk)
+* [Dinis Ribeiro](https://github.com/dinisribeirovski)
 * [Braima Djaguité](https://github.com/braimadjaguite369)
