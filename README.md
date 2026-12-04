@@ -27,6 +27,6 @@ O sistema deverá garantir que as tarefas não são perdidas nem processadas mai
 O número de produtores, consumidores, tarefas a produzir e capacidade da fila deverão ser definidos antes do início da execução.
 
 ## Autores
-* [JPCunha54](https://github.com)
-* [dinisribeirovsk](https://github.com)
-* [Braima Djaguité](https://github.com)
+* [JPCunha](https://https://github.com/JPCunha54)
+* [Dinis Ribeiro](https://github.com/dinisribeirovsk)
+* [Braima Djaguité](https://github.com/braimadjaguite369)
