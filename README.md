@@ -16,7 +16,7 @@ Pretende-se consolidar os seguintes conhecimentos:
 * Análise do desempenho de aplicações concorrentes.
 
 ### 2. Descrição do sistema
-O sistema deverá permitir a criação de várias ``*threads* produtoras``, responsáveis por gerar tarefas, e várias ``*threads* consumidoras``, responsáveis por retirar tarefas da fila e processá-las.
+O sistema deverá permitir a criação de várias ``threads produtoras``, responsáveis por gerar tarefas, e várias ``threads consumidoras``, responsáveis por retirar tarefas da fila e processá-las.
 
 Cada ``tarefa`` deverá possuir um identificador único e um valor inteiro que será utilizado para simular o seu processamento. O processamento consistirá, por exemplo, no cálculo do quadrado desse valor e na apresentação do resultado.
 
