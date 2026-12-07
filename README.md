@@ -1,32 +1,22 @@
-# ProjetoSO
-## _Trabalho prático de Sistemas Operativos-2026/2027_
+# Projeto de Sistemas Operativos — Sistema Concorrente Produtor-Consumidor
 
-### 1. Objetivos e contextualização
-O presente trabalho consiste no desenvolvimento de um sistema de processamento ``concorrente`` de tarefas, implementado em uma das duas linguagens de programação recomendadas: C ou Java. As duas implementações deverão resolver exatamente o mesmo problema, possuir funcionalidades equivalentes e permitir comparar os mecanismos de concorrência e sincronização disponibilizados pelas respetivas linguagens.
+Implementação em Java de um sistema concorrente baseado no modelo Produtor-Consumidor com fila limitada FIFO sincronizada por semáforos (`java.util.concurrent.Semaphore`), recolha de estatísticas *thread-safe* (`synchronized`), terminação controlada via *Poison Pill* e demonstração prática de *race condition*.
 
-O sistema simulará a existência de vários ``produtores`` de tarefas e de vários ``consumidores`` responsáveis pelo seu processamento. As tarefas serão colocadas numa fila partilhada de capacidade limitada, obrigando à utilização de mecanismos de ``sincronização`` para garantir o correto funcionamento da aplicação.
+## Requisitos
+- **Java Development Kit (JDK):** Java 21 (compatível com Java 17+)
+- **Build tool:** Gradle Wrapper incluído (`gradlew` / `gradlew.bat`) ou compilação direta via `javac`
 
-Pretende-se consolidar os seguintes conhecimentos:
-* Criação, execução e terminação de *threads*;
-* Concorrência e sincronização;
-* Problema clássico produtor-consumidor;
-* Utilização de *mutexes* e semáforos;
-* Identificação e resolução de *race conditions*;
-* Noções de *deadlock*;
-* Análise do desempenho de aplicações concorrentes.
+## Estrutura do Código (`src/main/java/`)
+- `Task.java`: unidade de trabalho imutável (`id`, `value`), cálculo do quadrado e sinal de encerramento (*Poison Pill*).
+- `TaskQueue.java`: fila circular FIFO de capacidade fixa sincronizada com três semáforos (`emptySlots`, `filledSlots`, `mutex`), sem recurso a `BlockingQueue`.
+- `SystemStats.java`: registo *thread-safe* (`synchronized`) de tarefas produzidas, processadas, contagem por consumidor e medição de tempo (`System.nanoTime()`).
+- `Producer.java`: thread `Runnable` responsável pela geração de tarefas dentro de um intervalo exclusivo de IDs.
+- `Consumer.java`: thread `Runnable` responsável por retirar tarefas da fila, processar o quadrado do valor e encerrar ao receber a *Poison Pill*.
+- `Main.java`: configuração da simulação, execução dos 4 cenários obrigatórios (1P/1C, 2P/1C, 1P/2C, 2P/2C) e coordenação da terminação controlada.
+- `RaceConditionDemo.java`: demonstração comparativa da atualização concorrente de um contador partilhado sem sincronização vs. com `synchronized`.
 
-### 2. Descrição do sistema
-O sistema deverá permitir a criação de várias ``threads produtoras``, responsáveis por gerar tarefas, e várias ``threads consumidoras``, responsáveis por retirar tarefas da fila e processá-las.
+## Compilação
 
-Cada ``tarefa`` deverá possuir um identificador único e um valor inteiro que será utilizado para simular o seu processamento. O processamento consistirá, por exemplo, no cálculo do quadrado desse valor e na apresentação do resultado.
-
-A ``fila`` partilhada deverá possuir uma capacidade máxima definida pelo utilizador. Quando a fila estiver cheia, os produtores deverão aguardar até existir espaço disponível. Quando a fila estiver vazia, os consumidores deverão aguardar até existir uma tarefa disponível.
-
-O sistema deverá garantir que as tarefas não são perdidas nem processadas mais do que uma vez, assegurando a consistência dos dados partilhados.
-
-O número de produtores, consumidores, tarefas a produzir e capacidade da fila deverão ser definidos antes do início da execução.
-
-## Autores
-* [JPCunha](https://github.com/JPCunha54)
-* [Dinis Ribeiro](https://github.com/dinisribeirovski)
-* [Braima Djaguité](https://github.com/braimadjaguite369)
+### Opção A — Via Gradle
+```powershell
+.\gradlew build
