@@ -25,9 +25,9 @@ public class Consumer implements Runnable{
                 }
                 long result=task.process();
                 stats.recordProcessed(consumerIndex);
-                if(verbose){
-                    System.out.println("\"[Consumidor-\" + consumerId + \"] Processou \" + task\n" +
-                            "                            + \" -> Quadrado = \" + result);");
+                if (verbose) {
+                    System.out.println("[Consumidor-" + consumerId + "] Processou " + task
+                            + " -> Quadrado = " + result);
                 }
             }
         }catch(InterruptedException e){
