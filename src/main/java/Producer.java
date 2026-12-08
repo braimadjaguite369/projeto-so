@@ -1,4 +1,3 @@
-import javax.management.relation.RelationNotFoundException;
 import java.util.Random;
 
 public class Producer implements Runnable{

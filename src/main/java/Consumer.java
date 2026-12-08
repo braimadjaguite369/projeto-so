@@ -1,4 +1,3 @@
-import java.sql.SQLOutput;
 
 public class Consumer implements Runnable{
     private final int consumerId;
