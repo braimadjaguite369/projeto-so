@@ -7,6 +7,7 @@
 
 plugins {
     id 'java'
+    id 'application'
 }
 
 repositories {
@@ -25,3 +26,15 @@ test {
     }
 }
 
+application {
+    mainClass = 'Main'
+}
+
+// Executar a demonstração de Race Condition
+tasks.register('runRaceCondition', JavaExec) {
+    group = 'application'
+    description = 'Executa a demonstração de Race Condition.'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'RaceConditionDemo'
+}
