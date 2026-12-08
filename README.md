@@ -15,8 +15,45 @@ Implementação em Java de um sistema concorrente baseado no modelo Produtor-Con
 - `Main.java`: configuração da simulação, execução dos 4 cenários obrigatórios (1P/1C, 2P/1C, 1P/2C, 2P/2C) e coordenação da terminação controlada.
 - `RaceConditionDemo.java`: demonstração comparativa da atualização concorrente de um contador partilhado sem sincronização vs. com `synchronized`.
 
-## Compilação
+## Compilação e execução
+Todos os comandos seguintes devem ser executados a partir da diretoria raiz do projeto, onde se encontra o ficheiro `build.gradle`.
 
-### Opção A — Via Gradle
+### 1. Compilar e realizar as verificações de construção do projeto
+
+**Windows (PowerShell):**
+
 ```powershell
 .\gradlew build
+```
+**Linux / macOS:**
+
+```bash
+./gradlew build
+```
+
+### 2. Executar o sistema principal (Main)
+
+**Windows (PowerShell):**
+```powershell
+.\gradlew run
+```
+**Linux / macOS:**
+
+```bash
+./gradlew run
+```
+
+### 3. Executar a demonstração de Race Condition(RaceConditionDemo)
+
+**Windows (PowerShell):**
+
+```powershell
+.\gradlew runRaceCondition
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew runRaceCondition
+```
+
