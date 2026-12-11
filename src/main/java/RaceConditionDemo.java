@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
 
+// Demonstra uma race condition num contador partilhado e a sua correção.
 public class RaceConditionDemo {
 
+    // Sem sincronização: count++ (ler, somar, escrever) intercala-se e perde incrementos
     private static class UnsafeCounter {
         private int count = 0;
 
@@ -15,6 +17,7 @@ public class RaceConditionDemo {
         }
     }
 
+    // Com synchronized: uma thread de cada vez, nenhum incremento se perde
     private static class SafeCounter {
         private int count = 0;
 
@@ -46,6 +49,7 @@ public class RaceConditionDemo {
         System.out.println("==============================================================");
     }
 
+    // Várias threads a incrementar o contador sem proteção
     private static int runUnsafeTest(int numThreads, int incrementsPerThread) {
         UnsafeCounter counter = new UnsafeCounter();
         List<Thread> threads = new ArrayList<>();
@@ -63,6 +67,7 @@ public class RaceConditionDemo {
         return counter.getCount();
     }
 
+    // Mesmo teste, com o contador sincronizado
     private static int runSafeTest(int numThreads, int incrementsPerThread) {
         SafeCounter counter = new SafeCounter();
         List<Thread> threads = new ArrayList<>();
@@ -80,6 +85,7 @@ public class RaceConditionDemo {
         return counter.getCount();
     }
 
+    // Espera que todas as threads terminem antes de ler o resultado
     private static void joinAll(List<Thread> threads) {
         for (Thread t : threads) {
             try {

@@ -1,11 +1,12 @@
 
+// Thread consumidora: retira e processa tarefas até receber a pílula venenosa.
 public class Consumer implements Runnable{
     private final int consumerId;
-    private final int consumerIndex;
+    private final int consumerIndex; // posição nas estatísticas (0..n-1)
     private final TaskQueue queue;
     private final SystemStats stats;
-    private final int delayMs;
-    private final boolean printResults;
+    private final int delayMs;            // trabalho simulado por tarefa
+    private final boolean printResults;   // imprime cada resultado
 
     public Consumer(int consumerId,int consumerIndex,TaskQueue queue,SystemStats stats,
                     int delayMs, boolean printResults){
@@ -21,15 +22,13 @@ public class Consumer implements Runnable{
     public void run(){
         try{
             while(true){
-                Task task= queue.dequeue();
+                Task task= queue.dequeue(); // bloqueia se a fila estiver vazia
                 if(task.isPoisonPill()){
-                    break;
+                    break; // fim: não há mais tarefas
                 }
                 long result=task.process();
 
-                // Simula trabalho com custo, para os tempos dos cenários terem significado.
-                // Acontece fora da secção crítica (o dequeue já libertou o mutex),
-                // por isso vários consumidores trabalham realmente em paralelo.
+                // Simula trabalho; fora do mutex, por isso os consumidores trabalham em paralelo
                 if(delayMs>0){
                     Thread.sleep(delayMs);
                 }
@@ -41,7 +40,7 @@ public class Consumer implements Runnable{
                 }
             }
         }catch(InterruptedException e){
-            Thread.currentThread().interrupt();
+            Thread.currentThread().interrupt(); // repõe a flag de interrupção
             System.out.println("[Consumidor-" + consumerId + "] Interrompido.");
         }
     }

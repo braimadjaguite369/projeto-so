@@ -1,7 +1,8 @@
+// Estatísticas partilhadas: contadores protegidos com synchronized.
 public class SystemStats {
     private int totalProduced=0;
     private int totalProcessed=0;
-    private final int[] processedPerConsumer;
+    private final int[] processedPerConsumer; // tarefas de cada consumidor
     private long startTimeNanos;
     private long endTimeNanos;
 
@@ -9,6 +10,7 @@ public class SystemStats {
         this.processedPerConsumer=new int[numConsumer];
     }
 
+    // Só a thread main mexe no cronómetro: não precisa de sincronização
     public void startTime(){
         this.startTimeNanos=System.nanoTime();
     }
@@ -17,6 +19,7 @@ public class SystemStats {
         this.endTimeNanos=System.nanoTime();
     }
 
+    // synchronized: totalProduced++ não é atómico (ler, somar, escrever)
     public synchronized void incrementProduced(){
         totalProduced++;
     }
@@ -36,12 +39,13 @@ public class SystemStats {
         return totalProcessed;
     }
 
+    // Devolve uma cópia, para ninguém alterar o array interno
     public synchronized int[] getProcessedPerConsumer(){
         return processedPerConsumer.clone();
     }
 
     public double getElapsedTimeMillis(){
-        return (endTimeNanos-startTimeNanos)/1_000_000.0;
+        return (endTimeNanos-startTimeNanos)/1_000_000.0; // ns -> ms
     }
 
     public void printSummary(int numProducers, int numConsumers, int targetTasks, int queueCapacity) {

@@ -1,13 +1,14 @@
 import java.util.Random;
 
+// Thread produtora: cria as tarefas com ids de startId a endId.
 public class Producer implements Runnable{
 
     private final int producerId;
-    private final int startId;
-    private final int endId;
+    private final int startId; // intervalo de ids exclusivo deste produtor
+    private final int endId;   // (garante ids únicos sem sincronização)
     private final TaskQueue queue;
     private final SystemStats stats;
-    private final boolean verbose;
+    private final boolean verbose; // imprime cada tarefa produzida
 
     public Producer(int producerId,int startId, int endId,TaskQueue queue, SystemStats stats, boolean verbose){
         this.producerId = producerId;
@@ -23,12 +24,10 @@ public class Producer implements Runnable{
         Random random = new Random();
         try {
             for (int taskId = startId; taskId <= endId; taskId++) {
-                // Gera um valor inteiro aleatório entre 1 e 100 para simular a tarefa
-                int value = random.nextInt(100) + 1;
+                int value = random.nextInt(100) + 1; // valor de 1 a 100
                 Task task = new Task(taskId, value);
 
-                // Insere na fila (bloqueia automaticamente se estiver cheia)
-                queue.enqueue(task);
+                queue.enqueue(task); // bloqueia se a fila estiver cheia
                 stats.incrementProduced();
 
                 if (verbose) {
@@ -36,7 +35,7 @@ public class Producer implements Runnable{
                 }
             }
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            Thread.currentThread().interrupt(); // repõe a flag de interrupção
             System.err.println("[Produtor-" + producerId + "] Interrompido.");
         }
     }
