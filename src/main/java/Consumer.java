@@ -4,14 +4,17 @@ public class Consumer implements Runnable{
     private final int consumerIndex;
     private final TaskQueue queue;
     private final SystemStats stats;
-    private final boolean verbose;
+    private final int delayMs;
+    private final boolean printResults;
 
-    public Consumer(int consumerId,int consumerIndex,TaskQueue queue,SystemStats stats, boolean verbose){
+    public Consumer(int consumerId,int consumerIndex,TaskQueue queue,SystemStats stats,
+                    int delayMs, boolean printResults){
         this.consumerId=consumerId;
         this.consumerIndex=consumerIndex;
         this.queue=queue;
         this.stats=stats;
-        this.verbose=verbose;
+        this.delayMs=delayMs;
+        this.printResults=printResults;
     }
 
     @Override
@@ -23,10 +26,18 @@ public class Consumer implements Runnable{
                     break;
                 }
                 long result=task.process();
+
+                // Simula trabalho com custo, para os tempos dos cenários terem significado.
+                // Acontece fora da secção crítica (o dequeue já libertou o mutex),
+                // por isso vários consumidores trabalham realmente em paralelo.
+                if(delayMs>0){
+                    Thread.sleep(delayMs);
+                }
+
                 stats.recordProcessed(consumerIndex);
-                if (verbose) {
-                    System.out.println("[Consumidor-" + consumerId + "] Processou " + task
-                            + " -> Quadrado = " + result);
+                if (printResults) {
+                    System.out.println("[Consumidor-" + consumerId + "] Tarefa " + task.getId() + ": "
+                            + task.getValue() + " x " + task.getValue() + " = " + result);
                 }
             }
         }catch(InterruptedException e){
